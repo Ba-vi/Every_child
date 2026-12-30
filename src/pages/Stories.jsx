@@ -1,0 +1,11 @@
+import { HeartHandshake, LockKeyhole } from 'lucide-react'
+import PageHero from '../components/PageHero'
+import SectionHeading from '../components/SectionHeading'
+import { storyCards } from '../data/content'
+export default function Stories() {
+  return <>
+    <PageHero eyebrow="STORIES OF POSSIBILITY" title="See the child. Respect the story." text="Stories can help people understand why this work matters — but every child’s dignity, safety and privacy come first." image="/images/african-children-care.jpg"/>
+    <section className="section-space"><div className="container"><SectionHeading eyebrow="A THOUGHTFUL STORYTELLING APPROACH" title={<>Not labels. Not pity. <span>Possibility.</span></>} text="We want to share stories that recognise children as individuals with strengths, hopes and rights — never as fundraising objects."/><div className="notice-box my-4"><strong>Prototype content:</strong> The cards below demonstrate the layout and writing style only. They are not verified Every Child beneficiary stories. Replace them with approved, anonymised stories before the website goes live.</div><div className="row g-4">{storyCards.map((s)=><div className="col-md-6 col-lg-4" key={s.title}><article className="story-card"><img src={s.image} alt="" /><div className="story-card-body"><span className="eyebrow">{s.category} · {s.label}</span><h3>{s.title}</h3><p>{s.text}</p></div></article></div>)}</div></div></section>
+    <section className="soft-section section-space"><div className="container"><div className="row g-4"><div className="col-md-6"><div className="value-card"><LockKeyhole/><h3>Protect identity</h3><p>Do not publish children's full names, precise locations, school details, case histories or identifiable images without appropriate authorisation and consent.</p></div></div><div className="col-md-6"><div className="value-card"><HeartHandshake/><h3>Tell stories with dignity</h3><p>Focus on strengths, support and outcomes. Avoid graphic details, sensational language or content that could expose a child to stigma or harm.</p></div></div></div></div></section>
+  </>
+}
